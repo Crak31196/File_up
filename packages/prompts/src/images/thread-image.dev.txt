@@ -1,0 +1,1 @@
+prompts:src/images/thread-image.dev.txt placeholder.

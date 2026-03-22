@@ -1,0 +1,25 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "strict": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "resolveJsonModule": true,
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+    "baseUrl": ".",
+    "paths": {
+      "@replyforgeai/types": ["packages/types/src/index.ts"],
+      "@replyforgeai/config": ["packages/config/src/index.ts"],
+      "@replyforgeai/logger": ["packages/logger/src/index.ts"],
+      "@replyforgeai/entitlements": ["packages/entitlements/src/index.ts"],
+      "@replyforgeai/prompts": ["packages/prompts/src/index.ts"],
+      "@replyforgeai/ai-core": ["packages/ai-core/src/index.ts"],
+      "@replyforgeai/ai-memory": ["packages/ai-memory/src/index.ts"],
+      "@replyforgeai/security": ["packages/security/src/index.ts"],
+      "@replyforgeai/database": ["packages/database/src/index.ts"]
+    }
+  }
+}

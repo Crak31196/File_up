@@ -1,0 +1,3 @@
+Task: Score this standalone tweet candidate.
+Prioritize hook strength, clarity, originality, engagement pull, and persona fit.
+Return JSON only.

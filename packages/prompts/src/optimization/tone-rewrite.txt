@@ -1,0 +1,2 @@
+Task: Rewrite the content into the requested tone mode while preserving meaning and key intent.
+Keep it natural, not templated.

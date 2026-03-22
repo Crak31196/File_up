@@ -1,0 +1,2 @@
+Optimize the supplied reply for hook, clarity, relevance, persona fit, and safety.
+Return structured JSON with optimized text and rationale.

@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "ReplyForgeAI",
+  "version": "0.1.0",
+  "description": "AI-powered reply generation and optimization for X creators",
+  "icons": {
+    "48": "/icons/icon-48.png",
+    "128": "/icons/icon-128.png"
+  },
+  "permissions": [
+    "scripting",
+    "storage",
+    "tabs",
+    "webRequest"
+  ],
+  "host_permissions": [
+    "https://x.com/*",
+    "https://twitter.com/*"
+  ],
+  "background": {
+    "service_worker": "src/background/index.ts"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://x.com/*",
+        "https://twitter.com/*"
+      ],
+      "js": ["src/content/index.ts"],
+      "run_at": "document_start"
+    }
+  ],
+  "action": {
+    "default_popup": "src/popup/index.html",
+    "default_title": "ReplyForgeAI"
+  },
+  "options_page": "src/options/index.html",
+  "web_accessible_resources": []
+}

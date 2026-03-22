@@ -1,0 +1,10 @@
+Summarize what hook patterns worked for a creator by domain.
+Input includes top-performing tweets, scorecards, topic labels, and hashtag usage.
+Output must store:
+- domain
+- hook patterns that worked
+- weak patterns to avoid
+- candidate keywords
+- candidate hashtags
+- confidence and evidence count
+Return structured output only.

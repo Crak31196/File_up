@@ -1,0 +1,2 @@
+Task: Optimize this tweet for stronger hook, clarity, and engagement while preserving persona.
+Return JSON only.

@@ -1,0 +1,2 @@
+Task: Review content for spam, harassment, excessive aggression, platform-risk phrasing, repetition, and unsafe targeting.
+Return JSON with risk score, reasons, and safer suggestions.

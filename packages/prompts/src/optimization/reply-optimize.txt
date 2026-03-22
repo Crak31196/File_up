@@ -1,0 +1,14 @@
+Task: Optimize the candidate reply.
+Inputs:
+- source_tweet
+- candidate_reply
+- score_breakdown
+- tone_mode
+- persona_profile
+- objective
+Instructions:
+1. Improve weak dimensions.
+2. Keep the intended tone.
+3. Avoid generic AI phrasing.
+4. Preserve brevity unless longer text is clearly stronger.
+5. Return optimized_reply, what_changed, and expected_score_gain.

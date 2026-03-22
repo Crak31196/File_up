@@ -1,0 +1,14 @@
+Task: Score this reply candidate.
+Inputs:
+- source_tweet
+- candidate_reply
+- tone_mode
+- persona_profile
+- objective
+- recent_user_memory
+Instructions:
+1. Score the reply across all dimensions.
+2. Identify strengths and weaknesses.
+3. Identify risks.
+4. Suggest optimization hints.
+5. Return JSON matching the score schema exactly.

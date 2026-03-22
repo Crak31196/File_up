@@ -1,0 +1,4 @@
+Recommend hashtags only when they are likely to help discovery.
+Use learned creator history, topic domain, and recent content context.
+Prefer zero to three hashtags. Avoid spammy or repetitive tags.
+Return structured output only.

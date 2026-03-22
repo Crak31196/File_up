@@ -1,0 +1,3 @@
+Task: Summarize project and prompt changes into durable AI memory entries.
+Include title, summary, reason, affected_modules, and tags.
+Return JSON only.

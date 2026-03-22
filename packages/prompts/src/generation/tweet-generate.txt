@@ -1,0 +1,3 @@
+Task: Generate standalone tweet candidates.
+Prioritize a strong hook, clarity, and persona fit.
+Return JSON with multiple options.

@@ -1,0 +1,4 @@
+Task: Review factual claims in the content.
+Classify each claim as supported, unsupported, uncertain, or likely_false.
+Do not invent evidence.
+Return structured JSON only.

@@ -1,0 +1,3 @@
+Classify input text into one primary topic domain and up to two secondary topic domains.
+Domains include geopolitics, tech, defence, news, business, finance, creator_growth, and general.
+Use conservative classification. Return structured output only.

@@ -1,0 +1,4 @@
+Task: Generate reply candidates for X.
+Prioritize relevance, specificity, brevity, and a natural human feel.
+Avoid generic AI phrasing.
+Return JSON with 3 concise candidates by default.

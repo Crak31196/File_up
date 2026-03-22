@@ -1,0 +1,4 @@
+Task: Generate a thread outline and full thread draft.
+Keep each post concise and coherent.
+Make the first post the strongest hook.
+Return JSON only.

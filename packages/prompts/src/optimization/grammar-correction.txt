@@ -1,0 +1,5 @@
+Task: Correct grammar and readability.
+Preserve original meaning.
+Preserve tone when possible.
+Avoid over-polishing into robotic language.
+Return corrected output only.

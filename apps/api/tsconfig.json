@@ -1,0 +1,20 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "outDir": "dist",
+    "rootDir": "src",
+    "paths": {
+      "@replyforgeai/ai-core": ["../../packages/ai-core/src/index.ts"],
+      "@replyforgeai/prompts": ["../../packages/prompts/src/index.ts"],
+      "@replyforgeai/prompt-schemas": ["../../packages/prompt-schemas/src/index.ts"],
+      "@replyforgeai/types": ["../../packages/types/src/index.ts"],
+      "@replyforgeai/logger": ["../../packages/logger/src/index.ts"],
+      "@replyforgeai/supabase-client": ["../../packages/supabase-client/src/index.ts"],
+      "@replyforgeai/stripe-client": ["../../packages/stripe-client/src/index.ts"],
+      "@replyforgeai/auth-client": ["../../packages/auth-client/src/index.ts"],
+      "@replyforgeai/entitlements": ["../../packages/entitlements/src/index.ts"]
+    }
+  },
+  "include": ["src/**/*"]
+}

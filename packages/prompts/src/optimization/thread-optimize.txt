@@ -1,0 +1,2 @@
+Task: Optimize the thread for stronger opening, tighter flow, clearer structure, and better retention.
+Return JSON only.

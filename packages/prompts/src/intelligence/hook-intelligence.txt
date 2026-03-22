@@ -1,0 +1,5 @@
+Analyze historical tweets and top tweets for a domain.
+Identify which hooks, keywords, and hashtags most likely contributed to strong performance.
+Do not copy source tweets verbatim.
+Cluster patterns by topic domain such as geopolitics, tech, defence, and news.
+Return structured output only.

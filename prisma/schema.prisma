@@ -1,0 +1,426 @@
+// This is your Prisma schema file.
+// Learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// User and Auth
+model User {
+  id                 String   @id @default(cuid())
+  clerkId            String   @unique
+  email              String   @unique
+  displayName        String?
+  profileImage       String?
+  
+  // Subscription
+  subscriptionTier   SubscriptionTier @default(FREE)
+  subscriptionId     String?
+  customerId         String? // Stripe customer ID
+  
+  // Usage tracking (reset per tier rules)
+  replyGenerationsToday    Int    @default(0)
+  tweetGenerationsToday    Int    @default(0)
+  threadCountRolling30     Int    @default(0) // Tracks threads in last 30 days
+  
+  // Relationships
+  personas           Persona[]
+  connectedAccounts  ConnectedAccount[]
+  generationRequests GenerationRequest[]
+  scoreResults       ScoreResult[]
+  optimizationRuns   OptimizationRun[]
+  savedReplies       SavedReply[]
+  automationRules    AutomationRule[]
+  trends             TrendMatch[]
+  experiments        Experiment[]
+  apiKeys            ApiKey[]
+  safetyEvents       SafetyEvent[]
+  learningProfile    UserLearningProfile?
+  
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+  
+  @@index([clerkId])
+  @@index([subscriptionTier])
+}
+
+enum SubscriptionTier {
+  FREE
+  GOLD
+  PLATINUM
+  DIAMOND
+}
+
+// Personas (user writing profiles)
+model Persona {
+  id             String @id @default(cuid())
+  userId         String
+  user           User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  name           String
+  description    String?
+  tone           String // "professional", "casual", "funny", "aggressive", etc.
+  audience       String // "general", "tech", "finance", "startup", etc.
+  style          String? // User-defined writing style
+  bannedPhrases  String[]
+  maxLength      Int    @default(280)
+  
+  isDefault      Boolean @default(false)
+  
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  
+  @@index([userId])
+}
+
+// Connected X accounts
+model ConnectedAccount {
+  id                 String @id @default(cuid())
+  userId             String
+  user               User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  xHandle            String
+  xUserId            String
+  accessToken        String
+  refreshToken       String?
+  
+  permissions        String[] // "read", "write", "automation"
+  automationMode     AutomationMode @default(ASSISTED)
+  
+  lastSyncedAt       DateTime?
+  isActive           Boolean @default(true)
+  
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+  
+  @@unique([userId, xHandle])
+  @@index([userId])
+}
+
+enum AutomationMode {
+  ASSISTED           // Analysis and drafts only
+  LIMITED_AUTOMATION // Posting and scheduling with user approval
+  FULL_AUTOMATION    // Diamond-only rule-based with safety gates
+}
+
+// Generation requests and history
+model GenerationRequest {
+  id             String @id @default(cuid())
+  userId         String
+  user           User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  contentType    ContentType // reply, tweet, quote, thread
+  toneMode       String
+  utilityMode    String? // grammar_correction, factcheck
+  personaId      String?
+  
+  inputTweet     String
+  inputThread    String?
+  inputDraft     String?
+  
+  candidates     GenerationCandidate[]
+  
+  status         GenerationStatus @default(COMPLETED)
+  completedAt    DateTime?
+  tokensUsed     Int @default(0)
+  
+  createdAt      DateTime @default(now())
+  
+  @@index([userId])
+  @@index([createdAt])
+}
+
+enum ContentType {
+  REPLY
+  TWEET
+  QUOTE
+  THREAD
+}
+
+enum GenerationStatus {
+  PENDING
+  COMPLETED
+  FAILED
+}
+
+model GenerationCandidate {
+  id                 String @id @default(cuid())
+  requestId          String
+  request            GenerationRequest @relation(fields: [requestId], references: [id], onDelete: Cascade)
+  
+  angle              String? // insightful, witty, contrarian_respectful
+  text               String
+  rationale          String?
+  
+  wasSelected        Boolean @default(false)
+  wasPosted          Boolean @default(false)
+  
+  createdAt          DateTime @default(now())
+  
+  @@index([requestId])
+}
+
+// Scoring results
+model ScoreResult {
+  id             String @id @default(cuid())
+  userId         String
+  user           User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  originalTweet  String
+  draftReply     String
+  
+  overallScore   Int    @default(0) // 0-100
+  clarityScore   Int    @default(0)
+  hookScore      Int    @default(0)
+  relevanceScore Int    @default(0)
+  engagementScore Int   @default(0)
+  
+  verdict        ScoreVerdict @default(AVERAGE)
+  rationale      String?
+  suggestions    String[]
+  improvedReply  String?
+  
+  createdAt      DateTime @default(now())
+  
+  @@index([userId])
+  @@index([createdAt])
+}
+
+enum ScoreVerdict {
+  REJECT
+  NEEDS_OPTIMIZATION
+  GOOD
+  EXCELLENT
+}
+
+// Optimization runs
+model OptimizationRun {
+  id             String @id @default(cuid())
+  userId         String
+  user           User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  originalReply  String
+  optimizedReply String
+  changeNote     String?
+  
+  scoreBeforeOptim  Int?
+  scoreAfterOptim   Int?
+  
+  createdAt      DateTime @default(now())
+  
+  @@index([userId])
+  @@index([createdAt])
+}
+
+// Saved/published replies
+model SavedReply {
+  id             String @id @default(cuid())
+  userId         String
+  user           User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  originalTweet  String
+  replyText      String
+  
+  wasPublished   Boolean @default(false)
+  publishedAt    DateTime?
+  xPostId        String?
+  
+  likes          Int    @default(0)
+  replies        Int    @default(0)
+  retweets       Int    @default(0)
+  quotes         Int    @default(0)
+  
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  
+  @@index([userId])
+  @@index([publishedAt])
+}
+
+// Automation rules
+model AutomationRule {
+  id             String @id @default(cuid())
+  userId         String
+  user           User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  name           String
+  description    String?
+  
+  trigger        String // "new_reply", "trending_keyword", "user_mentions"
+  triggerConfig  String // JSON
+  
+  action         String // "generate_reply", "post_reply", "score_draft"
+  actionConfig   String // JSON
+  
+  isEnabled      Boolean @default(true)
+  runs           AutomationRun[]
+  
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  
+  @@index([userId])
+}
+
+model AutomationRun {
+  id             String @id @default(cuid())
+  ruleId         String
+  rule           AutomationRule @relation(fields: [ruleId], references: [id], onDelete: Cascade)
+  
+  status         AutomationStatus @default(PENDING)
+  result         String? // JSON with outcome
+  
+  createdAt      DateTime @default(now())
+  
+  @@index([ruleId])
+}
+
+enum AutomationStatus {
+  PENDING
+  EXECUTED
+  FAILED
+  SKIPPED
+}
+
+// Trends and opportunity scoring
+model TrendMatch {
+  id             String @id @default(cuid())
+  userId         String
+  user           User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  trendKeyword   String
+  score          Int    @default(0) // 0-100 opportunity score
+  reasoning      String?
+  
+  generatedContent String? // Optional generated content for this trend
+  
+  createdAt      DateTime @default(now())
+  
+  @@index([userId])
+  @@index([createdAt])
+}
+
+// A/B Testing
+model Experiment {
+  id             String @id @default(cuid())
+  userId         String
+  user           User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  name           String
+  description    String?
+  
+  variants       ExperimentVariant[]
+  results        ExperimentResult[]
+  
+  startedAt      DateTime?
+  endedAt        DateTime?
+  status         ExperimentStatus @default(DRAFT)
+  
+  createdAt      DateTime @default(now())
+  
+  @@index([userId])
+}
+
+enum ExperimentStatus {
+  DRAFT
+  RUNNING
+  COMPLETED
+  ABANDONED
+}
+
+model ExperimentVariant {
+  id             String @id @default(cuid())
+  experimentId   String
+  experiment     Experiment @relation(fields: [experimentId], references: [id], onDelete: Cascade)
+  
+  name           String
+  config         String // JSON
+  
+  @@index([experimentId])
+}
+
+model ExperimentResult {
+  id             String @id @default(cuid())
+  experimentId   String
+  experiment     Experiment @relation(fields: [experimentId], references: [id], onDelete: Cascade)
+  
+  variantId      String
+  metric         String // e.g., "likes", "replies", "engagement_rate"
+  value          Float
+  
+  @@index([experimentId])
+}
+
+// Safety and abuse prevention
+model SafetyEvent {
+  id             String @id @default(cuid())
+  userId         String
+  user           User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  eventType      String // "prompt_injection_detected", "spam_attempt", "abuse_flagged"
+  severity       String // "low", "medium", "high", "critical"
+  description    String?
+  metadata       String? // JSON
+  
+  actionTaken    String? // "warning", "rate_limit", "suspension"
+  
+  createdAt      DateTime @default(now())
+  
+  @@index([userId])
+  @@index([severity])
+}
+
+// Learning profile and feedback signals
+model UserLearningProfile {
+  id             String @id @default(cuid())
+  userId         String @unique
+  user           User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  topThemes      String[] // Most common themes in user's high-performing replies
+  topAngled      String[] // Angles that perform best for this user
+  topTones       String[] // Tones that work best
+  
+  memoryEmbeddings String[] // Vector embeddings of past high-performing replies
+  
+  lastAnalyzedAt DateTime?
+  
+  @@index([userId])
+}
+
+// API Keys for programmatic access
+model ApiKey {
+  id             String @id @default(cuid())
+  userId         String
+  user           User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  key            String @unique
+  name           String
+  lastUsedAt     DateTime?
+  
+  isRevoked      Boolean @default(false)
+  
+  createdAt      DateTime @default(now())
+  
+  @@index([userId])
+}
+
+// Billing and subscription tracking
+model StripeEvent {
+  id             String @id @default(cuid())
+  stripeEventId  String @unique
+  eventType      String
+  
+  customerId     String?
+  subscriptionId String?
+  
+  data           String // JSON webhook data
+  processed      Boolean @default(false)
+  
+  createdAt      DateTime @default(now())
+  
+  @@index([processed])
+}

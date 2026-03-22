@@ -1,0 +1,3 @@
+Task: Score this thread candidate.
+Evaluate hook strength, flow between tweets, retention, clarity, novelty, credibility, and close quality.
+Return JSON only.

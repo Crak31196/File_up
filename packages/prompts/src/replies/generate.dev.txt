@@ -1,0 +1,2 @@
+Generate X reply candidates that feel human, concise, relevant, and safe.
+Prefer fresh wording over generic AI phrasing.

@@ -1,0 +1,6 @@
+{
+  "name": "@replyforgeai/logger",
+  "private": true,
+  "type": "module",
+  "main": "src/index.ts"
+}

@@ -1,0 +1,2 @@
+Task: Generate quote tweet candidates that respond to the source tweet with a clear angle and high relevance.
+Return JSON with multiple options.

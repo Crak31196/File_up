@@ -1,0 +1,3 @@
+Create a concise approval summary for queued automation actions.
+Explain what will happen, why it was selected, which rule triggered it, and the main safety notes.
+Return structured output only.

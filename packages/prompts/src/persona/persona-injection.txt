@@ -1,0 +1,4 @@
+Inject persona carefully.
+Use voice traits, banned patterns, style rules, and content goals.
+Do not overfit to catchphrases.
+Preserve readability and authenticity.

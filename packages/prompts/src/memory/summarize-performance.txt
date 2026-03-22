@@ -1,0 +1,3 @@
+Task: Summarize what worked for this user.
+Infer winning tones, posting windows, structures, and topic patterns from performance data.
+Return concise JSON.

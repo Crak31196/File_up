@@ -1,0 +1,1 @@
+Score the supplied reply using the ReplyForgeAI rubric and return strict JSON.
